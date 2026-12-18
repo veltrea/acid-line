@@ -112,12 +112,14 @@ Other ways to open it:
 
 The author has only checked the MPC One.
 
-## There are six pages; switch them with the buttons at the bottom
+## The Acid Line screen has six pages; switch them with the buttons along the bottom of the screen
 
-The buttons are ACID, MORE, MOD, PEDAL, DELAY and REVERB. Each has one page only.
+Along the bottom of the Acid Line screen is a row of buttons labelled **ACID**, **MORE**, **MOD**, **PEDAL**, **DELAY** and **REVERB**.
+Tap one to switch to that page. The button of the page you are on has a red line above it.
 
-Touch a control and its group gets an orange frame.
-The framed controls follow the hardware Q-Link knobs. On ACID, Q-Link splits into the top four and the remaining four.
+Touch a control and the group of four it belongs to gets an orange frame with a **Q** mark at its top left.
+The framed controls follow the four Q-Link knobs on the MPC.
+On the ACID page, Tuning, Cut Off Freq, Resonance and Env Mod are the first group; Decay, Accent, Waveform and Volume are the second.
 
 ### The ACID page has the original's six knobs in the same order
 
