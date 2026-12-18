@@ -17,7 +17,7 @@ Acid Line は、Akai MPC の本体で動く音源プラグイン（VST2）です
 
 ベースにしたのは Robin Schmidt さんの [Open303](https://github.com/RobinSchmidt/Open303)（MIT ライセンス）です。
 このプラグインでは、Roland TB-303 の回路図をもとに、アクセント回路とエンベロープの時間を実機に合わせました。
-Acid Line は、veltrea が個人で MPC 向けに移植したものです。
+Acid Line は veltrea が個人で MPC に移植したソフトウェアです。
 ローランド社および Open303 の作者とは関係ありません。Acid Line について Open303 の作者に問い合わせないでください。
 
 - 無料です。ソースコードも公開しています（MIT ライセンス）
