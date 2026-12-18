@@ -2,41 +2,29 @@
 
 [日本語](MANUAL.ja.md)
 
-Every screen in this document was captured on a real MPC One.
+## Overview
 
-This manual keeps two terms apart:
-
-- **Install**: copy the Acid Line folder into the `VST2 Plugins` folder on a drive. You do this once
-- **Load onto a track**: on the MPC screen, choose Acid Line in a track's plugin field. You do this for each track that uses Acid Line
-
-## Acid Line is a monophonic acid bass synth
-
-Acid Line is an instrument plugin (VST2) that runs inside an Akai MPC.
+Acid Line is a standalone instrument plugin made for Akai MPC hardware.
 It plays one note at a time. It has a saw/square oscillator, a resonant diode-ladder filter, accent and slide.
 It does not play samples.
 
 It is built on Robin Schmidt's [Open303](https://github.com/RobinSchmidt/Open303) (MIT licence).
-In this plugin the accent circuit and the envelope times were matched to the original machine, read from the schematic in its service notes.
-Acid Line is veltrea's personal port to the MPC.
-It is not affiliated with Roland or with the author of Open303. Please do not contact the author of Open303 about Acid Line.
+In Acid Line, the accent circuit and the envelope times were matched to the original machine, read from the schematic in its service notes.
 
 - Free. The source code is public (MIT licence)
 - Seven built-in programs
-- You can add your own preset files
 
-## It needs an MPC with MPC OS 3.10.1 or later
+## Requirements
 
 - MPC OS 3.10.1 or later is required. Older versions ignore the plugin folder
 - It is an instrument, so it does not run on the MPC Sample
 - The author has tested it only on the MPC One
 
-**Akai (inMusic) does not support third-party plugins.**
-If something goes wrong with Acid Line, Akai support cannot help.
-A faulty plugin can freeze the MPC. Save your work often.
+**Support and disclaimer:** Acid Line is an unofficial third-party plugin and is not affiliated with Akai (inMusic), Roland, or the author of Open303. Please do not contact Akai support or the author of Open303 about Acid Line. A faulty plugin can freeze the MPC, so save your work often.
 
-## To install, copy one folder to `VST2 Plugins` and turn on two settings
+## Installation
 
-The download zip is not out yet. It will be posted on [Releases](https://github.com/veltrea/acid-line/releases).
+Copy the plugin folder to `VST2 Plugins` and turn on two settings on the MPC.
 
 1. Download the zip from [Releases](https://github.com/veltrea/acid-line/releases) and unzip it.
 2. Copy the `veltrea - VST - Acid Line` folder into the `VST2 Plugins` folder on an MPC drive.
@@ -60,7 +48,7 @@ The download zip is not out yet. It will be posted on [Releases](https://github.
 
 How to check the OS version and these settings is in [Getting the MPC ready for external plugins](https://veltrea.github.io/mpc-plugin-setup-guide/), with pictures.
 
-## To load it, double-tap a track name in the Track Mixer and pick Acid Line in PLUGIN
+## Loading onto a track
 
 Acid Line is an instrument, so you load it on a plugin track.
 Do not put it in an insert (INSERTS on the EFFECTS tab).
@@ -95,7 +83,7 @@ INSERTS on the EFFECTS tab is for effect plugins. Acid Line is an instrument, so
 
 ![INSERTS screen with four NO EFFECT slots](images/03_inserts.png)
 
-## Track Edit opens the plugin screen
+## Opening the plugin screen
 
 On MPC OS 3.4 and later, this mode is named **Track Edit**. It replaced Program Edit.
 On the MPC One used here (MPC OS 3.11.0), the Menu grid shows **TRACK EDIT**.
@@ -112,7 +100,9 @@ Other ways to open it:
 
 The author has only checked the MPC One.
 
-## The Acid Line screen has six pages; switch them with the buttons along the bottom of the screen
+## Screen layout and parameters
+
+The Acid Line screen has six pages, switched with the buttons along the bottom of the screen.
 
 Along the bottom of the Acid Line screen is a row of buttons labelled **ACID**, **MORE**, **MOD**, **PEDAL**, **DELAY** and **REVERB**.
 Tap one to switch to that page. The button of the page you are on has a red line above it.
@@ -229,7 +219,7 @@ A long pre-delay keeps the bass line dry while the reverb arrives after it.
 | Rev Tone | 0 to 10 | 5 | Brightness of the tail (loop low-pass) |
 | Rev Mix | 0 to 10 | 5 | Reverb level. 5 is about 0.18 of full (near-log taper) |
 
-## How slide (portamento) works
+## Slide (portamento)
 
 If you play the next note so that it overlaps the previous one (legato), the pitch glides smoothly to the new note without retriggering the envelopes.
 When entering notes in the MPC sequencer, lengthen the previous note until it overlaps the next one.
@@ -237,7 +227,7 @@ The slide speed can be set with `Slide` on the MORE page.
 
 Pitch bend moves the pitch by up to Bend Range semitones.
 
-## How accent works
+## Accent
 
 Notes with a MIDI velocity at or above Acc. Vel (default 100) are accented: they get louder and the filter opens wide. (This is an on/off switch, not a matter of how hard the note is: a note is either at or above Acc. Vel, or below it.) Accent sets how strong this is.
 
@@ -248,7 +238,7 @@ On the original circuit the accent voltage must clear a diode and a reference be
 
 The filter envelope of a normal note rises in 3 ms. That is fixed, as on the original.
 
-## Signal flow is oscillator, filter, pedal, delay, then reverb
+## Signal flow
 
 Oscillator (Waveform blends saw and square; computed at 4× the sample rate)
 → highpass
@@ -263,24 +253,14 @@ Oscillator (Waveform blends saw and square; computed at 4× the sample rate)
 
 The dry path is mono. Left and right differ only when reverb is on. With reverb off, both sides get the same signal.
 
-## Adding presets
-
-To add your own presets as files, put them here (see the SDK's `docs/presets.md`):
-
-```
-VST2 Plugins/Presets/veltrea - VST - Acid Line/
-```
-
-Acid Line reads that folder when it is loaded on a track. After adding files, set the track's plugin to [NONE], then choose Acid Line again.
-
-## To uninstall, delete the Acid Line folder from `VST2 Plugins`
+## Uninstalling
 
 Delete `veltrea - VST - Acid Line` inside `VST2 Plugins`.
 Projects that used Acid Line still open, but Acid Line no longer makes sound.
 
 If the MPC freezes or the plugin vanishes from the list, delete that folder and restart the MPC.
 
-## Known issues and things not checked yet
+## CPU usage and limitations
 
 - Measured on an MPC One (MPC OS 3.11.0.12) at 44100 Hz, 128-frame blocks, with a 16th-note line that includes accents and slides. Share of one core: Classic Acid (synth only) averaged 6 %, Classic Acid with the TS9 pedal averaged 12 %, and Classic Acid with pedal, delay and reverb all on averaged 15 %. Silence averaged 0.4 %
 - It has not been compared to a recording of the original machine (none on hand)

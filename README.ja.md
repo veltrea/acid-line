@@ -12,8 +12,6 @@ Robin Schmidt さんの [Open303](https://github.com/RobinSchmidt/Open303)（MIT
 
 ## スクリーンショット
 
-どれも MPC One の実機で撮影した画面です。
-
 ![ACID ページ](docs/manual/images/04_acid.png)
 
 ![MORE ページ](docs/manual/images/05_more.png)
@@ -90,14 +88,9 @@ Decay（5 番）の範囲も、改造機と同じ 30〜3000 ms に広げてあ�
 TB-303 の値で固定しているもの:
 - 通常のノートのフィルターエンベロープは 3 ms で立ち上がります。
 
-## プリセットの追加
-
-自作のプリセットをファイルで追加する場合は、`VST2 Plugins/Presets/veltrea - VST - Acid Line/` に置いてください（書式は SDK の `docs/presets.md` を参照してください）。
-
 ## 検証したこと
 
 - アクセント回路（`src/AccentSweep.h`）を、回路図の同じ部分を ngspice でシミュレーションした結果と比較しました（`spice/accent_check.py`）。6 通りの演奏パターンで、差は最大 0.0017 オクターブ（2 セント）でした。125 ms 間隔でアクセントを 4 回続けると、フィルターの開きは 1.01・1.23・1.27・1.28 オクターブと大きくなっていきました（Accent と Resonance が最大のとき）。
-- SDK の host_sim テストはすべて通りました（19 項目、警告なし）。
 
 TB-303 の録音との比較はしていません（手元に録音が無いため）。回路図に記載のない値（推定値）は `spice/回路図と違う所.md` にまとめてあります。
 
@@ -135,7 +128,7 @@ Acid Line（ペダル・ディレイ・リバーブの処理を含む）は MIT 
 - `src/AcidLine.cpp`: MPC 用プラグイン本体
 - `src/AccentSweep.h`: アクセント回路の計算
 - `src/open303/`: ベースにしている Open303 のソースコード
-- `src/Open303Engine.cpp`: Open303 のソースをまとめてコンパイルするためのファイル（SDK は `src/` 直下の `.cpp` しかビルドしないため）
+- `src/Open303Engine.cpp`: Open303 のソースをまとめてコンパイルするためのファイル
 - `spice/`: ngspice との比較と、回路図との違いの記録
 - `test/render_line.cpp`: テスト用 WAV 書き出しツール
 - `art/`: 画面の絵を描画するスクリプト

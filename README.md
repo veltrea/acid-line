@@ -12,8 +12,6 @@ This plugin is not affiliated with Roland or with the author of Open303.
 
 ## Screenshots
 
-All screens were captured on an MPC One.
-
 ![ACID page](docs/manual/images/04_acid.png)
 
 ![MORE page](docs/manual/images/05_more.png)
@@ -101,17 +99,12 @@ The Decay range (5) was widened to 30 to 3000 ms, as in the modification.
 
 Fixed value taken from the original: the filter envelope of normal notes rises in 3 ms.
 
-## Adding presets
-
-To add your own presets as files, put them in `VST2 Plugins/Presets/veltrea - VST - Acid Line/` (format in the SDK's `docs/presets.md`).
-
 ## What was tested
 
 - The accent circuit (`src/AccentSweep.h`) was compared with ngspice running the same part
   of the schematic (`spice/accent_check.py`). Over six playing patterns the largest
   difference was 0.0017 octaves (2 cents). Four accents 125 ms apart opened the filter by
   1.01, 1.23, 1.27 and 1.28 octaves (Accent and Resonance at maximum).
-- The SDK host simulator test passes (19 checks, no warnings).
 
 It has not been compared with recordings of the original (none are at hand). Values not on the schematic (assumed values) are listed in
 `spice/回路図と違う所.md`.
@@ -160,7 +153,7 @@ This plugin is built on the following open-source software. See `THIRD_PARTY_LIC
 - `src/AcidLine.cpp`: the MPC plugin
 - `src/AccentSweep.h`: the accent circuit
 - `src/open303/`: the Open303 source this plugin is built on
-- `src/Open303Engine.cpp`: compiles the Open303 sources (the SDK builds only the `.cpp` files directly in `src/`)
+- `src/Open303Engine.cpp`: compiles the Open303 sources
 - `spice/`: the ngspice comparison and the list of differences from the schematic
 - `test/render_line.cpp`: test tool that writes a WAV file
 - `art/`: draws the screen art

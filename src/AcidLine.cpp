@@ -117,7 +117,7 @@ public:
         info.name         = "Acid Line";
         info.vendor       = "veltrea";
         info.uniqueId     = MPC_FOURCC(kUid[0], kUid[1], kUid[2], kUid[3]);   // must match plugin.json "uid"
-        info.version      = 1000;
+        info.version      = 900;
         info.isInstrument = true;
         info.numInputs    = 0;
         info.numOutputs   = 2;
