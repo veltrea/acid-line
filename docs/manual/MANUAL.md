@@ -202,7 +202,8 @@ At Drive 5 and Pedal Level 0 dB, each pedal is level-matched so On is about as l
 
 ![DELAY page](images/08_delay.png)
 
-An MXR Carbon Copy style delay. The synth is mono, so there is one channel.
+An MXR Carbon Copy style delay.
+In this version the echoes come out the same on left and right (mono). Stereo output is planned for the next version.
 Mod rate stays at 1 Hz and the width at the pedal's factory trim.
 
 | Name | Range | Default | What it does |
