@@ -175,10 +175,12 @@ These are the same kind of controls as on a Devil Fish-style mod of the original
 
 ![PEDAL page](images/07_pedal.png)
 
+A TB-303 is commonly played through a distortion or overdrive pedal.
+So Acid Line has four popular pedals that are often paired with a TB-303 built in: TS9, DS-1, Dist+ and RAT.
+You get that sound without connecting a real pedal, and the pedal settings save with the preset.
+
 Choose the pedal with the **Pedal** knob at the top left of the PEDAL page. As you turn it, the value to its right changes through Off, TS9, DS-1, Dist+ and RAT.
 With anything other than Off, the synth is distorted by that pedal. With Off, it is not.
-
-Running a TB-303 into a distortion pedal is the usual way to get the acid sound. The pedal is built into the plugin so its settings save with the preset.
 
 | Name | Range | Default | What it does |
 |---|---|---|---|
