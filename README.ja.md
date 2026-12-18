@@ -13,7 +13,9 @@ Robin Schmidt の Open303（MIT ライセンス）を土台にしています。
 
 ## 画面の写真
 
-どれも MPC One の実機で撮りました。
+![ACID の画面](docs/manual/images/00_acid_panel.png)
+
+下のページは、MPC One の実機で撮りました。
 
 ![MORE ページ](docs/manual/images/05_more.png)
 

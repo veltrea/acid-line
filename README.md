@@ -11,7 +11,9 @@ play samples. This plugin is not affiliated with Roland or with the author of Op
 
 ## Screenshots
 
-These screens were captured on an MPC One.
+![ACID panel](docs/manual/images/00_acid_panel.png)
+
+The pages below were captured on an MPC One.
 
 ![MORE page](docs/manual/images/05_more.png)
 
