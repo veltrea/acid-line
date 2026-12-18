@@ -9,11 +9,13 @@ envelope, accent and slide. In this plugin the accent circuit and the envelope t
 matched to the original machine, read from the schematic in its service notes. It does not
 play samples. This plugin is not affiliated with Roland or with the author of Open303.
 
+Website and manual: https://veltrea.github.io/acid-line/
+
 ## Screenshots
 
-![ACID panel](docs/manual/images/00_acid_panel.png)
+All screens were captured on an MPC One.
 
-The pages below were captured on an MPC One.
+![ACID page](docs/manual/images/04_acid.png)
 
 ![MORE page](docs/manual/images/05_more.png)
 
@@ -55,14 +57,18 @@ The pages below were captured on an MPC One.
 - **MORE**: controls the original does not have: Slide, Acc. Vel, Bend Range, Filter,
   Amp Decay, Amp Sustain, Amp Release, FB HPF.
 - **MOD**: modification controls: Acc. Decay, Soft Attack, Sweep Speed, Acc. Sweep,
-  Filter Track, Filter FM, Overdrive, Muffler.
+  Filter Track, Filter FM, Muffler.
+- **PEDAL**: a drive pedal after the filter: TS9, DS-1, Dist+ or RAT.
+- **DELAY**: an analog delay in the style of the MXR Carbon Copy.
+- **REVERB**: a plate reverb with a long pre-delay.
 
 ## Signal flow
 
 Oscillator (Waveform blends saw and square; computed at 4× the sample rate) → highpass →
 filter (Cutoff and Resonance, opened by the filter envelope: Env Mod and Decay, and by
-the accent circuit) → anti-alias filter → highpass and notch → amplitude envelope → Volume.
-The output is mono, on both channels.
+the accent circuit) → anti-alias filter → highpass and notch → amplitude envelope →
+pedal → delay → reverb → Volume.
+The output is mono, on both channels, except that the reverb spreads to stereo when it is on.
 
 ## Parameters
 
@@ -96,8 +102,8 @@ modification. **At their defaults the sound is the original's.**
 | 19 | Acc. Sweep | Off: accents no longer push the filter and the level up |
 | 20 | Filter Track | The note's pitch moves the cutoff; at 100 % one octave up moves the cutoff 1.5 octaves |
 | 21 | Filter FM | The output moves the cutoff; higher values sound rougher |
-| 22 | Overdrive | Level of the oscillator into the filter, -24 to +36 dB (original: 0 dB); also raises the level |
-| 23 | Muffler | Soft clipping of loud signals only: Off (original), Soft, Hard; use with Overdrive |
+| 22 | Overdrive | No longer changes the sound and is not on the screen; kept so saved projects still load. Use the PEDAL page for drive |
+| 23 | Muffler | Soft clipping of loud signals only: Off (original), Soft, Hard |
 
 The Decay range (5) was widened to 30 to 3000 ms, as in the modification.
 
@@ -120,8 +126,7 @@ You can add your own presets as files in
   1.01, 1.23, 1.27 and 1.28 octaves (Accent and Resonance at maximum).
 - The SDK host simulator test passes (19 checks, no warnings).
 
-It has not been compared with recordings of the original (none are at hand) or tried on an
-MPC yet. Values not on the schematic (assumed values) are listed in
+It has not been compared with recordings of the original (none are at hand). Values not on the schematic (assumed values) are listed in
 `spice/回路図と違う所.md`.
 
 ## Changes from Open303

@@ -1,0 +1,6 @@
+title: Acid Line
+description: A monophonic acid bass synthesizer plugin for Akai MPC
+brand: Acid Line
+repo: veltrea/acid-line
+exclude:
+  - DESIGN.md
