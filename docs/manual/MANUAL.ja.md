@@ -78,7 +78,10 @@ Acid Line は音源プラグインなので、プラグイントラックに読�
 
    ![トラックミキサー。8 番のトラック Plugin 004 が選ばれ、下のタブは EFFECTS になっている](images/01_track_mixer.png)
 
-3. **TRACK SETTINGS** ウィンドウが開きます。**Plugin Settings** の下にある **PLUGIN** 欄をタップすると、赤い枠が付きます。この欄をダブルタップします
+3. 上に **TRACK SETTINGS** と書かれたウィンドウが開きます。ウィンドウの中ほどに、左上に小さく **PLUGIN** と書かれた欄があります（右隣は **PRESET** の欄です）。この欄をダブルタップします（1 回だけタップしたときは、欄に赤い枠が付くだけで一覧は開きません）
+   - PLUGIN の欄が見えないときは、ウィンドウの中を指で上下にスクロールして探してください
+
+   ![TRACK SETTINGS のウィンドウ。PLUGIN の欄に赤い枠が付いている。この例では、すでに Acid Line が選ばれている](images/11_track_settings.png)
 
 4. プラグインの一覧が開きます。**External Plugins → veltrea → Acid Line** を選んで **SELECT** をタップします
 

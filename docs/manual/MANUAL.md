@@ -78,7 +78,10 @@ Open a project first. Without a project open, the Track Mixer will not let you e
 
    ![Track Mixer with Plugin 004 selected and the EFFECTS tab active](images/01_track_mixer.png)
 
-3. **TRACK SETTINGS** opens. Tap **PLUGIN** under Plugin Settings so a red frame appears, then double-tap that field
+3. A window titled **TRACK SETTINGS** opens. In the middle of it is a field with a small **PLUGIN** label at its top left (the **PRESET** field is to its right). Double-tap this field. A single tap only puts a red frame around it; it does not open the list
+   - If you cannot see the PLUGIN field, scroll the window up or down with your finger
+
+   ![The TRACK SETTINGS window. The PLUGIN field has a red frame. In this example Acid Line is already selected](images/11_track_settings.png)
 
 4. The plugin list opens. Choose **External Plugins → veltrea → Acid Line** and press **SELECT**
 
