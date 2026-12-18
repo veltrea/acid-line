@@ -1,3 +1,5 @@
+**Read this in other languages:** [日本語](README.ja.md)
+
 # Acid Line
 
 A monophonic acid bass synthesizer for Akai MPC standalone hardware, by veltrea. It is
@@ -6,6 +8,20 @@ synthesizer: a saw/square oscillator, a resonant diode ladder filter with its de
 envelope, accent and slide. In this plugin the accent circuit and the envelope times were
 matched to the original machine, read from the schematic in its service notes. It does not
 play samples. This plugin is not affiliated with Roland or with the author of Open303.
+
+## Screenshots
+
+These screens were captured on an MPC One.
+
+![MORE page](docs/manual/images/05_more.png)
+
+![MOD page](docs/manual/images/06_mod.png)
+
+![PEDAL page](docs/manual/images/07_pedal.png)
+
+![DELAY page](docs/manual/images/08_delay.png)
+
+![REVERB page](docs/manual/images/09_reverb.png)
 
 ## Requirements
 
@@ -121,15 +137,20 @@ MPC yet. Values not on the schematic (assumed values) are listed in
   with that name.
 - Open303 never stops computing, even in silence. This plugin stops calling it once no
   key is held and the output has stayed below -120 dB for 0.2 s.
-- Open303's built-in step sequencer is not used: the MPC sequencer plays the notes.
+- The step sequencer that was in Open303 has been removed.
 - Not available as controls: Drive and the square wave's phase shift. Changing them
   rebuilds Open303's wavetables, which is too slow to do while playing. Their Open303
   default values are used.
 
 ## CPU
 
-Measured on the computer only (Apple Silicon): in the host simulator test a block took on
-average 0.38 % of one core. CPU on the MPC has not been measured yet.
+Measured on an MPC One (MPC OS 3.11.0.12) at 44100 Hz and 128-frame blocks, playing a
+16th-note line with accents and slides. Share of one core:
+
+- Classic Acid, synth only: average 6 %
+- Classic Acid with the TS9 pedal: average 12 %
+- Classic Acid with pedal, delay and reverb all on: average 15 %
+- Silence: 0.4 %
 
 ## Source and licence
 
