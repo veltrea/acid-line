@@ -175,8 +175,10 @@ These are the same kind of controls as on a Devil Fish-style mod of the original
 
 ![PEDAL page](images/07_pedal.png)
 
-When Pedal is not Off, the synth runs through the chosen pedal.
-Running the original machine into a distortion pedal is the usual way to get this sound. The pedal is built in so the distortion settings save with the preset.
+Choose the pedal with the **Pedal** knob at the top left of the PEDAL page. As you turn it, the value to its right changes through Off, TS9, DS-1, Dist+ and RAT.
+With anything other than Off, the synth is distorted by that pedal. With Off, it is not.
+
+Running a TB-303 into a distortion pedal is the usual way to get the acid sound. The pedal is built into the plugin so its settings save with the preset.
 
 | Name | Range | Default | What it does |
 |---|---|---|---|
