@@ -1,0 +1,225 @@
+{
+  "kit": {
+    "theme": "mono",
+    "accent": "ffe8b028"
+  },
+  "style": {
+    "background": "ffb4b7bb",
+    "text": "ff1e1e20",
+    "muted": "ff3a3c40",
+    "pedalknob": "ff1e1e20"
+  },
+  "pedalKnobImage": "knob.png",
+  "pedalKnobFrames": 127,
+  "pedalKnobSize": 150,
+  "qlinkGroups": "rows",
+  "pages": [
+    {
+      "name": "ACID",
+      "layout": "free",
+      "background": "panel.png",
+      "controls": [
+        {
+          "param": "Tune",
+          "widget": "pedalknob",
+          "x": 45,
+          "y": 110,
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Cutoff",
+          "widget": "pedalknob",
+          "x": 245,
+          "y": 110
+        },
+        {
+          "param": "Resonance",
+          "widget": "pedalknob",
+          "x": 445,
+          "y": 110
+        },
+        {
+          "param": "Env Mod",
+          "widget": "pedalknob",
+          "x": 645,
+          "y": 110
+        },
+        {
+          "param": "Decay",
+          "widget": "pedalknob",
+          "x": 845,
+          "y": 110
+        },
+        {
+          "param": "Accent",
+          "widget": "pedalknob",
+          "x": 1045,
+          "y": 110
+        },
+        {
+          "param": "Waveform",
+          "widget": "knob",
+          "x": 620,
+          "y": 470
+        },
+        {
+          "param": "Volume",
+          "widget": "knob",
+          "x": 940,
+          "y": 470
+        }
+      ]
+    },
+    {
+      "name": "MORE",
+      "controls": [
+        {
+          "param": "Slide",
+          "widget": "knob"
+        },
+        {
+          "param": "Acc. Vel",
+          "widget": "knob"
+        },
+        {
+          "param": "Bend Range",
+          "widget": "knob"
+        },
+        {
+          "param": "Filter",
+          "widget": "switch"
+        },
+        {
+          "param": "Amp Decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Amp Sustain",
+          "widget": "knob"
+        },
+        {
+          "param": "Amp Release",
+          "widget": "knob"
+        },
+        {
+          "param": "FB HPF",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "MOD",
+      "controls": [
+        {
+          "param": "Acc. Decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Soft Attack",
+          "widget": "knob"
+        },
+        {
+          "param": "Sweep Speed",
+          "widget": "switch"
+        },
+        {
+          "param": "Acc. Sweep",
+          "widget": "switch"
+        },
+        {
+          "param": "Filter Track",
+          "widget": "knob"
+        },
+        {
+          "param": "Filter FM",
+          "widget": "knob"
+        },
+        {
+          "param": "Muffler",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "PEDAL",
+      "controls": [
+        {
+          "param": "Pedal",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Pedal Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "Pedal Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Pedal Level",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Pedal Mix",
+          "widget": "knob"
+        },
+        {
+          "param": "Pedal Low",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "DELAY",
+      "controls": [
+        {
+          "param": "Delay",
+          "widget": "switch"
+        },
+        {
+          "param": "Delay Time",
+          "widget": "knob"
+        },
+        {
+          "param": "Delay Regen",
+          "widget": "knob"
+        },
+        {
+          "param": "Delay Mix",
+          "widget": "knob"
+        },
+        {
+          "param": "Delay Mod",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "REVERB",
+      "controls": [
+        {
+          "param": "Reverb",
+          "widget": "switch"
+        },
+        {
+          "param": "Rev PreDelay",
+          "widget": "knob"
+        },
+        {
+          "param": "Rev Decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Rev Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Rev Mix",
+          "widget": "knob"
+        }
+      ]
+    }
+  ]
+}
