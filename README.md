@@ -2,14 +2,13 @@
 
 # Acid Line
 
-A monophonic acid bass synthesizer for Akai MPC standalone hardware, by veltrea. It is
-built on Open303 by Robin Schmidt (MIT licence), an emulation of a classic analog bass line
-synthesizer: a saw/square oscillator, a resonant diode ladder filter with its decay
-envelope, accent and slide. In this plugin the accent circuit and the envelope times were
-matched to the original machine, read from the schematic in its service notes. It does not
-play samples. This plugin is not affiliated with Roland or with the author of Open303.
+A monophonic acid bass synthesizer for Akai MPC standalone hardware. It does not play samples; it generates the sound in real time.
 
-Website and manual: https://veltrea.github.io/acid-line/
+It is built on Robin Schmidt's [Open303](https://github.com/RobinSchmidt/Open303) (MIT licence). The accent circuit and the envelope behaviour were rebuilt to match the Roland TB-303 schematic, and it adds Devil Fish style modifications plus a built-in drive pedal, analog delay and plate reverb.
+
+This plugin is not affiliated with Roland or with the author of Open303.
+
+- [Website and manual](https://veltrea.github.io/acid-line/)
 
 ## Screenshots
 
@@ -35,15 +34,8 @@ All screens were captured on an MPC One.
 
 ## How to play it
 
-- One note at a time. **Overlapping notes slide**: if a note starts before the previous
-  one ends, the pitch glides to the new note and the envelopes are not restarted. In the
-  MPC sequencer, lengthen a note until it overlaps the next one to get a slide.
-- **Accent**: a note with velocity at or above Acc. Vel (100 by default) is accented. It
-  is louder and the filter opens. Accent sets how strong this is.
-- **Accents build up.** As on the original, an accent charges a capacitor (C13) that opens
-  the filter. The further Resonance is turned up, the slower it charges, so the cutoff
-  sweeps up after the note starts. Accents close together leave charge behind, so the
-  second and third open the filter further.
+- **Slide (portamento):** If you play the next note so that it overlaps the previous one (legato), the pitch glides smoothly to the new note and the envelopes are not retriggered. In the MPC sequencer, lengthen the previous note until it overlaps the next one to get a slide.
+- **Accent:** A note with a MIDI velocity at or above Acc. Vel (100 by default) is accented: it is louder and the filter opens. (This is an on/off switch: a note is either at or above Acc. Vel, or below it.) If you enter accented notes one after another at short intervals, such as 16th notes, the second and third notes open the filter further even though the velocity stays the same, giving the swell typical of the TB-303.
 - **Below about half Accent the filter barely moves and only the level rises.** In the
   original circuit the accent voltage must exceed a diode drop and a bias voltage before it
   reaches the filter.
@@ -109,14 +101,9 @@ The Decay range (5) was widened to 30 to 3000 ms, as in the modification.
 
 Fixed value taken from the original: the filter envelope of normal notes rises in 3 ms.
 
-## Built-in programs
+## Adding presets
 
-Classic Acid, Saw Squelch, Square Bass, Deep Sub, Screamer, Long Note, Accent Build.
-All play the same 16-step line at about -21 dBFS RMS with peaks below -1 dBFS. Accent Build
-is there to hear accents building up.
-
-You can add your own presets as files in
-`VST2 Plugins/Presets/veltrea - VST - Acid Line/` (format in the SDK's `docs/presets.md`).
+To add your own presets as files, put them in `VST2 Plugins/Presets/veltrea - VST - Acid Line/` (format in the SDK's `docs/presets.md`).
 
 ## What was tested
 
@@ -159,15 +146,22 @@ Measured on an MPC One (MPC OS 3.11.0.12) at 44100 Hz and 128-frame blocks, play
 - Classic Acid with pedal, delay and reverb all on: average 15 %
 - Silence: 0.4 %
 
-## Source and licence
+## Licence and credits
 
-- `src/AcidLine.cpp`: the MPC plugin (MIT, veltrea).
-- `src/AccentSweep.h`: the accent circuit (MIT, veltrea).
-- `src/open303/`: Open303 by Robin Schmidt (MIT), with `fft4g.c` by Takuya Ooura. See
-  `THIRD_PARTY_LICENSES.md`.
-- `src/Open303Engine.cpp`: compiles the Open303 sources (the SDK builds only the `.cpp`
-  files directly in `src/`).
-- `spice/`: the ngspice comparison and the list of differences from the schematic.
-- `test/render_line.cpp`: writes a 16-step line to a WAV file for tests.
-- `art/`: draws the screen art (`boss_art.py` is copied from Blue Drive).
-- `Content/LICENSES.txt` carries all licence notices inside the installed plugin folder.
+Acid Line (including the pedal, delay and reverb) is released under the MIT licence. See `LICENSE` for details.
+
+This plugin is built on the following open-source software. See `THIRD_PARTY_LICENSES.md` and `Content/LICENSES.txt` for details.
+
+- Open303: MIT licence (Copyright (c) 2009 Robin Schmidt)
+  - including `fft4g.c`: Takuya Ooura
+
+## Source layout
+
+- `src/AcidLine.cpp`: the MPC plugin
+- `src/AccentSweep.h`: the accent circuit
+- `src/open303/`: the Open303 source this plugin is built on
+- `src/Open303Engine.cpp`: compiles the Open303 sources (the SDK builds only the `.cpp` files directly in `src/`)
+- `spice/`: the ngspice comparison and the list of differences from the schematic
+- `test/render_line.cpp`: test tool that writes a WAV file
+- `art/`: draws the screen art
+- `Content/LICENSES.txt`: all licence notices (also inside the installed plugin folder)

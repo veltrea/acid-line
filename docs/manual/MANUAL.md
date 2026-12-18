@@ -204,7 +204,7 @@ At Drive 5 and Pedal Level 0 dB, each pedal is level-matched so On is about as l
 
 An MXR Carbon Copy style delay.
 In this version the echoes come out the same on left and right (mono). Stereo output is planned for the next version.
-Mod rate stays at 1 Hz and the width at the pedal's factory trim.
+The modulation rate (1 Hz) and depth are also fixed at the pedal's factory settings for now, but knobs to adjust them are planned for a future update.
 
 | Name | Range | Default | What it does |
 |---|---|---|---|
@@ -229,23 +229,19 @@ A long pre-delay keeps the bass line dry while the reverb arrives after it.
 | Rev Tone | 0 to 10 | 5 | Brightness of the tail (loop low-pass) |
 | Rev Mix | 0 to 10 | 5 | Reverb level. 5 is about 0.18 of full (near-log taper) |
 
-## Only one note sounds at a time; overlap makes a slide
+## How slide (portamento) works
 
-If the next note starts before the previous one ends, the pitch glides to the new note.
-The envelopes do not restart.
-In the MPC sequencer, lengthen a note until it overlaps the next one.
-Slide time is MORE → Slide.
+If you play the next note so that it overlaps the previous one (legato), the pitch glides smoothly to the new note without retriggering the envelopes.
+When entering notes in the MPC sequencer, lengthen the previous note until it overlaps the next one.
+The slide speed can be set with `Slide` on the MORE page.
 
 Pitch bend moves the pitch by up to Bend Range semitones.
 
-## Accents get stronger when they keep coming
+## How accent works
 
-Notes with velocity at or above Acc. Vel (default 100) are accented.
-They get louder and the filter opens. Accent sets how hard.
+Notes with a MIDI velocity at or above Acc. Vel (default 100) are accented: they get louder and the filter opens wide. (This is an on/off switch, not a matter of how hard the note is: a note is either at or above Acc. Vel, or below it.) Accent sets how strong this is.
 
-As on the original, accent charges a capacitor (C13) that opens the filter.
-Higher Resonance slows that charge, so the filter rises after the start of the note.
-When accents arrive close together, charge is left from the previous one, so the second and third open higher.
+As on the TB-303, if you enter accented notes one after another at short intervals, such as 16th notes, the second and third notes open the filter further and the sound gets brighter and more pronounced, even though the velocity stays the same (most noticeable with Resonance and Accent turned up). This reproduces the TB-303's characteristic swell, where the next accent arrives before the previous one has faded.
 
 **Below halfway on Accent, the filter barely moves and only the level rises.**
 On the original circuit the accent voltage must clear a diode and a reference before it reaches the filter.
@@ -267,13 +263,9 @@ Oscillator (Waveform blends saw and square; computed at 4× the sample rate)
 
 The dry path is mono. Left and right differ only when reverb is on. With reverb off, both sides get the same signal.
 
-## There are seven built-in programs
+## Adding presets
 
-Classic Acid, Saw Squelch, Square Bass, Deep Sub, Screamer, Long Note, Accent Build.
-Each was level-matched on the same 16-step line to about −21 dBFS RMS with peaks below −1 dBFS.
-Accent Build is for hearing accents build up.
-
-You can add your own presets here (see the SDK's `docs/presets.md`):
+To add your own presets as files, put them here (see the SDK's `docs/presets.md`):
 
 ```
 VST2 Plugins/Presets/veltrea - VST - Acid Line/
@@ -295,11 +287,14 @@ If the MPC freezes or the plugin vanishes from the list, delete that folder and 
 - Open303's Drive (square distortion) and square phase knobs are absent. Changing them rebuilds wavetables, which is too slow mid-performance. Defaults are kept
 - The step sequencer that was in Open303 has been removed
 
-## Acid Line and Open303 are MIT licensed
+## Licence and credits
 
-- Acid Line: MIT licence. Copyright (c) 2026 veltrea
-- Open303: MIT licence. Copyright (c) 2009 Robin Schmidt
-- `fft4g.c` inside Open303: Takuya Ooura
-- Pedal, delay and reverb maths: MIT licence. Copyright (c) 2026 veltrea
+Acid Line (including the pedal, delay and reverb) is released under the MIT licence.
 
-Source: https://github.com/veltrea/acid-line
+- Acid Line: MIT licence (Copyright (c) 2026 veltrea)
+- Source code: https://github.com/veltrea/acid-line
+
+This plugin is built on the following open-source software.
+
+- Open303: MIT licence (Copyright (c) 2009 Robin Schmidt)
+  - including `fft4g.c`: Takuya Ooura
