@@ -238,6 +238,17 @@ On the original circuit the accent voltage must clear a diode and a reference be
 
 The filter envelope of a normal note rises in 3 ms. That is fixed, as on the original.
 
+## MIDI CC
+
+From version 0.9.1, MIDI control change (CC) messages move the main knobs, so a sequence can sweep the filter. CC values 0 to 127 cover each knob from its minimum to its maximum.
+
+- **CC 74** — Cut Off Freq
+- **CC 71** — Resonance
+- **CC 75** — Decay
+- **CC 76** — Env Mod
+- **CC 77** — Accent
+- **CC 78** — Pedal Drive
+
 ## Signal flow
 
 Oscillator (Waveform blends saw and square; computed at 4× the sample rate)

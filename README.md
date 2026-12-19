@@ -38,6 +38,7 @@ This plugin is not affiliated with Roland or with the author of Open303.
   original circuit the accent voltage must exceed a diode drop and a bias voltage before it
   reaches the filter.
 - Pitch bend moves the pitch by up to Bend Range semitones.
+- **MIDI CC (from 0.9.1):** CC 74 Cut Off Freq, CC 71 Resonance, CC 75 Decay, CC 76 Env Mod, CC 77 Accent, CC 78 Pedal Drive. Values 0 to 127 cover each knob's whole range, so a sequence can sweep the filter.
 
 ## Screen
 

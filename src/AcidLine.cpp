@@ -503,6 +503,23 @@ private:
             for (bool& h : held_) h = false;
             heldCount_ = 0;
         }
+        else if (e.isController())
+        {
+            // MIDI CC moves the main knobs, so a sequence can sweep the filter.
+            // The value 0..127 covers the knob's whole range. It takes effect from the next block.
+            int p = -1;
+            switch (e.controller())
+            {
+                case 74: p = kCutoff;    break;   // CC 74: Cutoff (brightness, the usual filter CC)
+                case 71: p = kResonance; break;   // CC 71: Resonance
+                case 75: p = kDecay;     break;   // CC 75: Decay
+                case 76: p = kEnvMod;    break;   // CC 76: Env Mod
+                case 77: p = kAccent;    break;   // CC 77: Accent
+                case 78: p = kPedalDrive; break;  // CC 78: Pedal Drive
+                default: break;
+            }
+            if (p >= 0) setNormalised(p, (float)e.controllerValue() / 127.0f);
+        }
     }
 
     void setHeld(int note, bool on)
