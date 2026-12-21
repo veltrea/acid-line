@@ -246,6 +246,20 @@ public:
         reverb_.reset();
     }
 
+    // The framework's internalLoadState() sets the values from a preset (.xpl) or a project but
+    // does not tell the host. Without these the MPC's knobs keep showing the old values until
+    // the plugin window is closed and opened again. Acid Line keeps no extra state, so both
+    // hooks only tell the host about every parameter.
+    void loadExtraState(const uint8_t* /*data*/, size_t /*size*/) override
+    {
+        for (int k = 0; k < numParams(); ++k) notifyHostParameterChanged(k);
+    }
+
+    void stateLoadedWithoutExtra() override
+    {
+        for (int k = 0; k < numParams(); ++k) notifyHostParameterChanged(k);
+    }
+
     void process(mpc::ProcessContext& ctx) override
     {
         float* L = ctx.outputs[0];
@@ -516,9 +530,24 @@ private:
                 case 76: p = kEnvMod;    break;   // CC 76: Env Mod
                 case 77: p = kAccent;    break;   // CC 77: Accent
                 case 78: p = kPedalDrive; break;  // CC 78: Pedal Drive
+                // The MOD page, in screen order. CC 102..119 are free in the MIDI standard,
+                // so no other device gives them a fixed meaning. Switches split 0..127 evenly.
+                case 102: p = kAccentDecay; break; // CC 102: Acc. Decay
+                case 103: p = kSoftAttack;  break; // CC 103: Soft Attack
+                case 104: p = kSweepSpeed;  break; // CC 104: Sweep Speed (Slow / Norm / Fast)
+                case 105: p = kAccentSweep; break; // CC 105: Acc. Sweep (Off / On)
+                case 106: p = kFilterTrack; break; // CC 106: Filter Track
+                case 107: p = kFilterFm;    break; // CC 107: Filter FM
+                case 108: p = kMuffler;     break; // CC 108: Muffler (Off / Soft / Hard)
                 default: break;
             }
-            if (p >= 0) setNormalised(p, (float)e.controllerValue() / 127.0f);
+            if (p == kSweepSpeed || p == kMuffler)
+            {
+                // Three positions: 0..42, 43..85, 86..127 (equal thirds of the CC range).
+                const int pos = mpc::clamp(e.controllerValue() * 3 / 128, 0, 2);
+                setNormalised(p, (float)pos * 0.5f);
+            }
+            else if (p >= 0) setNormalised(p, (float)e.controllerValue() / 127.0f);
         }
     }
 

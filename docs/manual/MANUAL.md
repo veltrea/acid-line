@@ -249,6 +249,16 @@ From version 0.9.1, MIDI control change (CC) messages move the main knobs, so a 
 - **CC 77** — Accent
 - **CC 78** — Pedal Drive
 
+From version 0.9.2, the knobs and switches on the MOD page move too:
+
+- **CC 102** — Acc. Decay
+- **CC 103** — Soft Attack
+- **CC 104** — Sweep Speed (0–42 Slow, 43–85 Norm, 86–127 Fast)
+- **CC 105** — Acc. Sweep (0–63 Off, 64–127 On)
+- **CC 106** — Filter Track
+- **CC 107** — Filter FM
+- **CC 108** — Muffler (0–42 Off, 43–85 Soft, 86–127 Hard)
+
 ## Signal flow
 
 Oscillator (Waveform blends saw and square; computed at 4× the sample rate)

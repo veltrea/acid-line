@@ -229,6 +229,16 @@ TB-303 実機と同じく、アクセント付きのノートを 16 分音符な
 - **CC 77** — Accent
 - **CC 78** — Pedal Drive
 
+バージョン 0.9.2 から、MOD のページのつまみとスイッチも CC で動きます。
+
+- **CC 102** — Acc. Decay
+- **CC 103** — Soft Attack
+- **CC 104** — Sweep Speed（0〜42 で Slow、43〜85 で Norm、86〜127 で Fast）
+- **CC 105** — Acc. Sweep（0〜63 で Off、64〜127 で On）
+- **CC 106** — Filter Track
+- **CC 107** — Filter FM
+- **CC 108** — Muffler（0〜42 で Off、43〜85 で Soft、86〜127 で Hard）
+
 ## 信号の流れ
 
 オシレーター（Waveform でのこぎり波と矩形波を混ぜます。サンプルレートの 4 倍で計算します） → ハイパス → フィルター（Cutoff と Resonance。フィルターエンベロープ（Env Mod と Decay）とアクセント回路で開きます） → エイリアシング除去フィルター → ハイパスとノッチ → アンプエンベロープ → ペダル（Off 以外のとき。Pedal Mix と Pedal Low で、通す前の音と混ぜます） → ディレイ → リバーブ（ステレオに広げます） → Volume
